@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 632" width="1200" height="632" role="img" aria-labelledby="t d" font-family="'Benton Sans','BentonSans','Public Sans','Helvetica Neue',Arial,sans-serif">
+  <title id="t">worth-rewriting: forecast before the rewrite, check after</title>
+  <desc id="d">Process diagram. Your script is profiled for time per function, waiting and boundary cost. Forecast gives the ceiling and a verdict per function before any code changes. Brief writes a numbered plan with held-out inputs for a coding agent, which sits outside the tool and writes the rewrite. Check compares old and new outputs, then times them, and prints the measured gain beside the forecast.</desc>
+  <defs>
+    <marker id="a-navy" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0A2942"/></marker>
+    <marker id="a-copper" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#A8481B"/></marker>
+    <marker id="a-slate" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#77859A"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="632" fill="#F5F7FA"/>
+
+  <text x="40" y="64" fill="#0A2942" font-size="24" font-weight="700">Forecast the gain before the rewrite, check it after</text>
+
+  <!-- connectors, drawn before boxes -->
+  <line x1="200" y1="288" x2="240" y2="288" stroke="#0A2942" stroke-width="1.5" marker-end="url(#a-navy)"/>
+  <line x1="440" y1="288" x2="480" y2="288" stroke="#0A2942" stroke-width="1.5" marker-end="url(#a-navy)"/>
+  <line x1="680" y1="288" x2="720" y2="288" stroke="#0A2942" stroke-width="1.5" marker-end="url(#a-navy)"/>
+  <!-- brief down to the coding agent (outside the tool) -->
+  <path d="M820,376 V488 Q820,496 828,496 H860" fill="none" stroke="#77859A" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#a-slate)"/>
+  <!-- coding agent up into check -->
+  <line x1="1060" y1="448" x2="1060" y2="376" stroke="#77859A" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#a-slate)"/>
+  <!-- forecast carried over the top to check (key path) -->
+  <path d="M580,200 V152 Q580,144 588,144 H1052 Q1060,144 1060,152 V200" fill="none" stroke="#A8481B" stroke-width="2" marker-end="url(#a-copper)"/>
+
+  <!-- arrow label with paper mask, 8 px above the stroke -->
+  <rect x="632" y="112" width="376" height="24" rx="2" fill="#F5F7FA"/>
+  <text x="820" y="129" fill="#14212F" font-size="16" text-anchor="middle">Forecast printed beside measured gain</text>
+
+  <!-- node: your script (input) -->
+  <rect x="40" y="200" width="160" height="176" rx="6" fill="#E6ECF3" stroke="#0A2942" stroke-width="1.5"/>
+  <text x="120" y="270" fill="#4C5A6B" font-size="15" font-weight="700" letter-spacing="1.8" text-anchor="middle">INPUT</text>
+  <text x="120" y="298" fill="#0A2942" font-size="20" font-weight="700" text-anchor="middle">Your script</text>
+
+  <!-- node: steps 1 to 3 -->
+  <rect x="240" y="200" width="200" height="176" rx="6" fill="#FFFFFF" stroke="#0A2942" stroke-width="1.5"/>
+  <text x="340" y="228" fill="#4C5A6B" font-size="15" font-weight="700" letter-spacing="1.8" text-anchor="middle">STEPS 1 TO 3</text>
+  <text x="340" y="268" fill="#0A2942" font-size="20" font-weight="700" text-anchor="middle">Profile</text>
+  <text x="340" y="298" fill="#0A2942" font-size="20" font-weight="700" text-anchor="middle">Waiting</text>
+  <text x="340" y="328" fill="#0A2942" font-size="20" font-weight="700" text-anchor="middle">Boundary</text>
+
+  <!-- node: forecast (focal) -->
+  <rect x="480" y="200" width="200" height="176" rx="6" fill="#FBEEE3" stroke="#A8481B" stroke-width="2"/>
+  <text x="580" y="228" fill="#A8481B" font-size="15" font-weight="700" letter-spacing="1.8" text-anchor="middle">STEP 4</text>
+  <text x="580" y="262" fill="#0A2942" font-size="20" font-weight="700" text-anchor="middle">Forecast</text>
+  <text x="580" y="288" fill="#4C5A6B" font-size="16" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">forecast.py</text>
+  <text x="580" y="314" fill="#14212F" font-size="16" text-anchor="middle">ceiling first,</text>
+  <text x="580" y="334" fill="#14212F" font-size="16" text-anchor="middle">then a verdict</text>
+  <text x="580" y="354" fill="#14212F" font-size="16" text-anchor="middle">per function</text>
+
+  <!-- node: brief -->
+  <rect x="720" y="200" width="200" height="176" rx="6" fill="#FFFFFF" stroke="#0A2942" stroke-width="1.5"/>
+  <text x="820" y="228" fill="#4C5A6B" font-size="15" font-weight="700" letter-spacing="1.8" text-anchor="middle">STEP 5</text>
+  <text x="820" y="262" fill="#0A2942" font-size="20" font-weight="700" text-anchor="middle">Brief</text>
+  <text x="820" y="288" fill="#4C5A6B" font-size="16" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">REWRITE_BRIEF.md</text>
+  <text x="820" y="314" fill="#14212F" font-size="16" text-anchor="middle">numbered steps,</text>
+  <text x="820" y="334" fill="#14212F" font-size="16" text-anchor="middle">held-out inputs</text>
+
+  <!-- node: check (focal) -->
+  <rect x="960" y="200" width="200" height="176" rx="6" fill="#FBEEE3" stroke="#A8481B" stroke-width="2"/>
+  <text x="1060" y="228" fill="#A8481B" font-size="15" font-weight="700" letter-spacing="1.8" text-anchor="middle">STEP 6</text>
+  <text x="1060" y="262" fill="#0A2942" font-size="20" font-weight="700" text-anchor="middle">Check</text>
+  <text x="1060" y="288" fill="#4C5A6B" font-size="16" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">check.py</text>
+  <text x="1060" y="314" fill="#14212F" font-size="16" text-anchor="middle">old vs new:</text>
+  <text x="1060" y="334" fill="#14212F" font-size="16" text-anchor="middle">outputs first,</text>
+  <text x="1060" y="354" fill="#14212F" font-size="16" text-anchor="middle">then timing</text>
+
+  <!-- node: coding agent (outside the tool) -->
+  <rect x="860" y="448" width="240" height="96" rx="6" fill="#F5F7FA" stroke="#77859A" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="980" y="476" fill="#4C5A6B" font-size="15" font-weight="700" letter-spacing="1.8" text-anchor="middle">OUTSIDE THE TOOL</text>
+  <text x="980" y="504" fill="#0A2942" font-size="20" font-weight="700" text-anchor="middle">Coding agent</text>
+  <text x="980" y="528" fill="#14212F" font-size="16" text-anchor="middle">writes the rewrite</text>
+
+  <!-- legend strip -->
+  <line x1="40" y1="568" x2="1160" y2="568" stroke="#D5DCE5" stroke-width="1"/>
+  <rect x="40" y="584" width="32" height="20" rx="3" fill="#E6ECF3" stroke="#0A2942" stroke-width="1.5"/>
+  <text x="84" y="600" fill="#4C5A6B" font-size="16">Input</text>
+  <rect x="200" y="584" width="32" height="20" rx="3" fill="#FFFFFF" stroke="#0A2942" stroke-width="1.5"/>
+  <text x="244" y="600" fill="#4C5A6B" font-size="16">Tool step</text>
+  <rect x="380" y="584" width="32" height="20" rx="3" fill="#FBEEE3" stroke="#A8481B" stroke-width="2"/>
+  <text x="424" y="600" fill="#4C5A6B" font-size="16">Focal step</text>
+  <rect x="570" y="584" width="32" height="20" rx="3" fill="#F5F7FA" stroke="#77859A" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="614" y="600" fill="#4C5A6B" font-size="16">Outside the tool</text>
+  <line x1="830" y1="594" x2="866" y2="594" stroke="#A8481B" stroke-width="2" marker-end="url(#a-copper)"/>
+  <text x="878" y="600" fill="#4C5A6B" font-size="16">Forecast sent to the check</text>
+</svg>

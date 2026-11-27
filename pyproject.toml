@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "worth-rewriting"
+version = "0.1.0"
+description = "Before you rewrite code in a faster language: forecast the whole-program speedup, get a verdict, then measure the real gain."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Wilson Wu" }]
+dependencies = []
+
+[project.scripts]
+worth-rewriting = "worth_rewriting.cli:main"
+
+[tool.setuptools]
+packages = ["worth_rewriting"]
